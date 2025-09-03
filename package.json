@@ -1,0 +1,15 @@
+{
+  "name": "github-config",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "plan": "node configure.js --plan",
+    "apply": "node configure.js --apply"
+  },
+  "dependencies": {
+    "@octokit/plugin-throttling": "^8.2.0",
+    "@octokit/rest": "^21.0.0",
+    "yaml": "^2.5.1"
+  }
+}

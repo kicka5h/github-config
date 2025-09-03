@@ -1,0 +1,27 @@
+name: Enforce GitHub Config (Org-wide)
+
+on:
+  schedule:
+    - cron: "0 17 * * *"     # daily 10:00 AM PT-ish
+  workflow_dispatch: {}
+  push:
+    branches: [ main ]
+    paths: [ "configure.js", "repos.yml" ]
+
+jobs:
+  enforce:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ORG: ${{ vars.ORG }}                     # set org login as a repo/org Variable
+      GITHUB_TOKEN: ${{ secrets.ORG_ADMIN_TOKEN }}  # PAT or App token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - name: Plan
+        run: npm run plan
+      - name: Apply
+        run: npm run apply
